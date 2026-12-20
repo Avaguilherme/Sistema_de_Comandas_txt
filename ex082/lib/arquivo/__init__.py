@@ -1,4 +1,5 @@
 from ex082.lib.interface import *
+from datetime import datetime
 import os
 
 def existe_arquivo(nome):
@@ -92,6 +93,16 @@ def atualiza_comanda():
             print('\n\033[1;31mComanda não encontrada ou digitada incorretamente!\033[m\n')
             continue
 
+def importa_historico(comanda, total):
+    try:
+        a = open('historico.txt', 'at', encoding='utf-8')
+        hoje = datetime.now()
+        data = hoje.strftime("%d/%m/%y - %H:%M:%S")
+        a.write(f'{comanda} - TOTAL: R${total} - {data}\n')
+        a.close()
+    except Exception as erro:
+        print(f'Não foi possível importa a comanda ao histórico devido ao erro {erro}')
+
 def retira_comanda(mesa,nome):
     comanda = 'MESA ' + str(mesa) + " : " + nome
     a = open('comandas.txt', 'rt', encoding='utf-8')
@@ -113,6 +124,7 @@ def exporta_comanda():
         nome = validacao('Digite o nome do responsável pela comanda: ', str).upper().strip()
         print('--'*20)
         comanda = 'MESA ' + str(mesa) + " - " + nome + '.txt'
+        identificacao = 'MESA ' + str(mesa) + " - " + nome
         if existe_arquivo(comanda):
             ler_arquivo(comanda)
             a = open(comanda,'rt',encoding='utf-8')
@@ -128,6 +140,7 @@ def exporta_comanda():
                 print(f'[1] - Apagar comanda do sistema (já paga)\n[2] - Manter comanda no sistema\n')
                 alternativa = validacao('Digite o que você deseja: ',int,'pos')
                 if alternativa == 1:
+                    importa_historico(identificacao, total)
                     retira_comanda(mesa,nome)
                     os.remove(comanda)
                     print('\n\033[1;32mComanda retirada do sistema com sucesso!\033[m')
@@ -144,6 +157,18 @@ def exporta_comanda():
 
 def checa_comanda():
     a = open('comandas.txt', 'rt', encoding='utf-8')
+    c = 0
+    for linha in a:
+        if 'MESA' in linha:
+            c += 1
+    a.close()
+    if c > 0:
+        return True
+    else:
+        return False
+
+def checa_historico():
+    a = open('historico.txt', 'rt', encoding='utf-8')
     c = 0
     for linha in a:
         if 'MESA' in linha:

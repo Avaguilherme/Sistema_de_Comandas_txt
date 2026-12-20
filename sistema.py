@@ -9,8 +9,11 @@ if not existe_arquivo('cardapio.txt'):
 if not existe_arquivo('comandas.txt'):
     cria_arquivo('comandas.txt')
 
+if not existe_arquivo('historico.txt'):
+    cria_arquivo('historico.txt')
+
 while True:
-    opcao = menu('Visualizar as comandas cadastradas', 'Cadastrar/Atualizar a comanda', 'Visualizar o cardápio', 'Exportar a conta da comanda', 'Sair do sistema')
+    opcao = menu('Visualizar as comandas cadastradas', 'Cadastrar/Atualizar a comanda', 'Visualizar o cardápio', 'Exportar a conta da comanda', 'Acessar histórico', 'Sair do sistema')
     if opcao == 1:
         cabecalho('COMANDAS CADASTRADAS')
         ler_arquivo('comandas.txt')
@@ -45,6 +48,12 @@ while True:
         if checa_comanda():
             cabecalho('EXPORTAR A COMANDA')
             exporta_comanda()
+        else:
+            print('\n\033[1;31mNão foi cadastrado nenhuma comanda até então!\033[m\n')
+    elif opcao == 5:
+        if checa_historico():
+            cabecalho('EXPORTAR HISTÓRICO')
+            ler_arquivo('historico.txt')
         else:
             print('\n\033[1;31mNão foi cadastrado nenhuma comanda até então!\033[m\n')
     else:
